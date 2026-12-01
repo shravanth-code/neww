@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f5f7fb;
+    --bg-glow-1: rgba(225, 29, 72, 0.08);
+    --bg-glow-2: rgba(251, 113, 133, 0.08);
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --surface-elevated: rgba(241, 245, 249, 0.9);
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --shimmer-base: rgba(15, 23, 42, 0.06);
+    --shimmer-hi: rgba(15, 23, 42, 0.12);
+  }
+
+  html.dark {
+    --bg-canvas: #07090f;
+    --bg-glow-1: rgba(225, 29, 72, 0.16);
+    --bg-glow-2: rgba(251, 113, 133, 0.1);
+    --surface-glass: rgba(13, 17, 26, 0.82);
+    --surface-elevated: rgba(24, 32, 50, 0.72);
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --shimmer-base: rgba(255, 255, 255, 0.05);
+    --shimmer-hi: rgba(255, 255, 255, 0.12);
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.ambient-backdrop {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-glow-1), transparent 65%),
+    radial-gradient(circle at 88% 20%, var(--bg-glow-2), transparent 45%);
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.elevated-surface {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 52%, #fb7185 100%);
+}
+
+.cta-gradient:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.cta-gradient:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.segmented-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.segmented-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 60%, #fb7185 100%);
+  box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.55);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.segmented-shell[data-active-index="0"] .segmented-indicator {
+  transform: translateX(0%);
+}
+
+.segmented-shell[data-active-index="1"] .segmented-indicator {
+  transform: translateX(100%);
+}
+
+.segmented-shell[data-active-index="2"] .segmented-indicator {
+  transform: translateX(200%);
+}
+
+.shimmer-box {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-base) 25%,
+    var(--shimmer-hi) 50%,
+    var(--shimmer-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-slide 1.4s infinite linear;
+}
+
+@keyframes shimmer-slide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.progress-fill {
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
